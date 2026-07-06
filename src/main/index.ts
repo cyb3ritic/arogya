@@ -6,8 +6,8 @@ import { initDb, closeDb } from './db'
 import { setupIpc } from './ipc'
 import { autoUpdater } from 'electron-updater'
 
-// If rendering anomalies appear on legacy x32 machines, include:
-// app.disableHardwareAcceleration();
+// Turn off hardware-accelerated composite layout overlays for legacy environments
+app.disableHardwareAcceleration()
 
 function createWindow(): void {
   // Create the browser window.

@@ -98,8 +98,11 @@ input:focus, select:focus, textarea:focus {
   color: inherit;
 }
 
-/* Prevent layout selection colors from clashing */
-button:focus, [role="button"]:focus {
-  outline: none;
+/* Prevent active and focus colors from clashing or washing out on legacy targets */
+button:active, button:focus,
+a:active, a:focus,
+[role="button"]:active, [role="button"]:focus {
+  outline: none !important;
+  box-shadow: none !important;
 }
 

@@ -64,10 +64,10 @@ function App(): React.JSX.Element {
           <nav className="p-4 space-y-1">
             <button
               onClick={() => setActiveTab('dashboard')}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all ${
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all outline-none focus:outline-none focus:ring-0 ${
                 activeTab === 'dashboard'
-                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 shadow-sm'
-                  : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 dark:text-neutral-400 dark:hover:text-neutral-200 dark:hover:bg-neutral-800/40'
+                  ? 'bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-white shadow-sm'
+                  : 'text-neutral-500 hover:text-slate-900 hover:bg-slate-200/50 focus:bg-slate-200 focus:text-slate-900 active:bg-slate-200 active:text-slate-900 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-slate-800/40 dark:focus:bg-slate-800 dark:focus:text-white dark:active:bg-slate-800 dark:active:text-white'
               }`}
             >
               <LayoutDashboard className="h-4 w-4" />
@@ -76,10 +76,10 @@ function App(): React.JSX.Element {
 
             <button
               onClick={() => setActiveTab('pos')}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all ${
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all outline-none focus:outline-none focus:ring-0 ${
                 activeTab === 'pos'
-                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 shadow-sm'
-                  : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 dark:text-neutral-400 dark:hover:text-neutral-200 dark:hover:bg-neutral-800/40'
+                  ? 'bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-white shadow-sm'
+                  : 'text-neutral-500 hover:text-slate-900 hover:bg-slate-200/50 focus:bg-slate-200 focus:text-slate-900 active:bg-slate-200 active:text-slate-900 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-slate-800/40 dark:focus:bg-slate-800 dark:focus:text-white dark:active:bg-slate-800 dark:active:text-white'
               }`}
             >
               <ShoppingCart className="h-4 w-4" />
@@ -88,10 +88,10 @@ function App(): React.JSX.Element {
 
             <button
               onClick={() => setActiveTab('inventory')}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all ${
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all outline-none focus:outline-none focus:ring-0 ${
                 activeTab === 'inventory'
-                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 shadow-sm'
-                  : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 dark:text-neutral-400 dark:hover:text-neutral-200 dark:hover:bg-neutral-800/40'
+                  ? 'bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-white shadow-sm'
+                  : 'text-neutral-500 hover:text-slate-900 hover:bg-slate-200/50 focus:bg-slate-200 focus:text-slate-900 active:bg-slate-200 active:text-slate-900 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-slate-800/40 dark:focus:bg-slate-800 dark:focus:text-white dark:active:bg-slate-800 dark:active:text-white'
               }`}
             >
               <Package className="h-4 w-4" />
@@ -100,10 +100,10 @@ function App(): React.JSX.Element {
 
             <button
               onClick={() => setActiveTab('purchases')}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all ${
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all outline-none focus:outline-none focus:ring-0 ${
                 activeTab === 'purchases'
-                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 shadow-sm'
-                  : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 dark:text-neutral-400 dark:hover:text-neutral-200 dark:hover:bg-neutral-800/40'
+                  ? 'bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-white shadow-sm'
+                  : 'text-neutral-500 hover:text-slate-900 hover:bg-slate-200/50 focus:bg-slate-200 focus:text-slate-900 active:bg-slate-200 active:text-slate-900 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-slate-800/40 dark:focus:bg-slate-800 dark:focus:text-white dark:active:bg-slate-800 dark:active:text-white'
               }`}
             >
               <History className="h-4 w-4" />
@@ -112,10 +112,10 @@ function App(): React.JSX.Element {
 
             <button
               onClick={() => setActiveTab('settings')}
-              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all ${
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-bold transition-all outline-none focus:outline-none focus:ring-0 ${
                 activeTab === 'settings'
-                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 shadow-sm'
-                  : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 dark:text-neutral-400 dark:hover:text-neutral-200 dark:hover:bg-neutral-800/40'
+                  ? 'bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-white shadow-sm'
+                  : 'text-neutral-500 hover:text-slate-900 hover:bg-slate-200/50 focus:bg-slate-200 focus:text-slate-900 active:bg-slate-200 active:text-slate-900 dark:text-neutral-400 dark:hover:text-white dark:hover:bg-slate-800/40 dark:focus:bg-slate-800 dark:focus:text-white dark:active:bg-slate-800 dark:active:text-white'
               }`}
             >
               <SettingsIcon className="h-4 w-4" />

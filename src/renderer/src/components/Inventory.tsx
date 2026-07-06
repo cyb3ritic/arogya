@@ -611,8 +611,8 @@ export const Inventory: React.FC = () => {
 
       {/* --- ADD MEDICINE MODAL --- */}
       {isAddMedModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-          <div className="w-full max-w-2xl rounded-xl border border-neutral-200 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
+          <div className="w-full max-w-2xl rounded-xl border border-neutral-200 bg-[#ffffff] p-6 shadow-xl dark:border-neutral-800 dark:bg-[#1e293b] animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3 dark:border-neutral-800">
               <h3 className="text-base font-bold text-neutral-900 dark:text-white">Add New Medicine Listing</h3>
               <button
@@ -622,9 +622,9 @@ export const Inventory: React.FC = () => {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <form onSubmit={handleAddMedicineSubmit} className="mt-4 space-y-4">
+            <form onSubmit={handleAddMedicineSubmit} className="mt-4 flex flex-col gap-4 w-full max-w-full overflow-y-auto max-h-[85vh]">
               {/* Medicine fields */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 w-full">
                 <div>
                   <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">Brand Name *</label>
                   <input
@@ -712,7 +712,7 @@ export const Inventory: React.FC = () => {
                 <h4 className="text-xs font-bold text-neutral-800 dark:text-neutral-200 mb-3">
                   Initial Inventory Batch (Optional)
                 </h4>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 w-full">
                   <div>
                     <label className="block text-[10px] font-bold text-neutral-550 dark:text-neutral-400 mb-1">Batch Number</label>
                     <input
@@ -796,8 +796,8 @@ export const Inventory: React.FC = () => {
 
       {/* --- EDIT MEDICINE DETAILS MODAL --- */}
       {isEditMedModalOpen && selectedMed && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-          <div className="w-full max-w-lg rounded-xl border border-neutral-200 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
+          <div className="w-full max-w-lg rounded-xl border border-neutral-200 bg-[#ffffff] p-6 shadow-xl dark:border-neutral-800 dark:bg-[#1e293b] animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3 dark:border-neutral-800">
               <h3 className="text-base font-bold text-neutral-900 dark:text-white">Edit Medicine Details</h3>
               <button
@@ -807,8 +807,8 @@ export const Inventory: React.FC = () => {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <form onSubmit={handleEditMedicineSubmit} className="mt-4 space-y-4">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <form onSubmit={handleEditMedicineSubmit} className="mt-4 flex flex-col gap-4 w-full max-w-full overflow-y-auto max-h-[85vh]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 w-full">
                 <div>
                   <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">Brand Name *</label>
                   <input
@@ -913,8 +913,8 @@ export const Inventory: React.FC = () => {
 
       {/* --- ADD BATCH MODAL --- */}
       {isAddBatchModalOpen && selectedMed && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-          <div className="w-full max-w-lg rounded-xl border border-neutral-200 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
+          <div className="w-full max-w-lg rounded-xl border border-neutral-200 bg-[#ffffff] p-6 shadow-xl dark:border-neutral-800 dark:bg-[#1e293b] animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3 dark:border-neutral-800">
               <div>
                 <h3 className="text-base font-bold text-neutral-900 dark:text-white">Log Supply Batch</h3>
@@ -927,8 +927,8 @@ export const Inventory: React.FC = () => {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <form onSubmit={handleAddBatchSubmit} className="mt-4 space-y-4">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <form onSubmit={handleAddBatchSubmit} className="mt-4 flex flex-col gap-4 w-full max-w-full overflow-y-auto max-h-[85vh]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
                 <div>
                   <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">Batch Number *</label>
                   <input
@@ -1016,8 +1016,8 @@ export const Inventory: React.FC = () => {
 
       {/* --- EDIT BATCH DETAILS MODAL --- */}
       {isEditBatchModalOpen && selectedBatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-          <div className="w-full max-w-lg rounded-xl border border-neutral-200 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
+          <div className="w-full max-w-lg rounded-xl border border-neutral-200 bg-[#ffffff] p-6 shadow-xl dark:border-neutral-800 dark:bg-[#1e293b] animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-neutral-100 pb-3 dark:border-neutral-800">
               <div>
                 <h3 className="text-base font-bold text-neutral-900 dark:text-white">Modify Batch Details</h3>
@@ -1030,8 +1030,8 @@ export const Inventory: React.FC = () => {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <form onSubmit={handleEditBatchSubmit} className="mt-4 space-y-4">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <form onSubmit={handleEditBatchSubmit} className="mt-4 flex flex-col gap-4 w-full max-w-full overflow-y-auto max-h-[85vh]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
                 <div>
                   <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">Batch Number *</label>
                   <input

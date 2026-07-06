@@ -55,8 +55,8 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, dat
   return (
     <>
       {/* On-Screen Modal Preview Overlay */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
-        <div className="w-full max-w-sm rounded-xl border border-neutral-200 bg-white p-6 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 animate-in fade-in zoom-in-95 duration-150">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
+        <div className="w-full max-w-sm rounded-xl border border-neutral-200 bg-[#ffffff] p-6 shadow-xl dark:border-neutral-800 dark:bg-[#1e293b] animate-in fade-in zoom-in-95 duration-150">
           
           {/* Modal Header */}
           <div className="flex items-center justify-between border-b border-neutral-100 pb-3 mb-4 dark:border-neutral-800">
