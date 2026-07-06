@@ -166,7 +166,7 @@ export const Dashboard: React.FC = () => {
           <button
             onClick={() => triggerFetch()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 shadow-sm transition-all hover:bg-neutral-50 disabled:opacity-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800"
+            className="btn-secondary gap-1.5"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Sync
@@ -387,30 +387,30 @@ export const Dashboard: React.FC = () => {
           <div className="flex space-x-1.5 rounded-lg bg-neutral-100 p-1 dark:bg-neutral-800">
             <button
               onClick={() => setActiveTab('lowStock')}
-              className={`rounded-md px-3 py-1 text-xs font-semibold transition-all ${
+              className={`rounded-md px-3 py-1 text-xs font-semibold transition-all border ${
                 activeTab === 'lowStock'
-                  ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-950 dark:text-white'
-                  : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200'
+                  ? 'bg-white text-neutral-900 shadow-sm border-neutral-300 dark:bg-neutral-950 dark:text-white dark:border-neutral-800'
+                  : 'bg-neutral-200/50 text-neutral-600 border-neutral-200 hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-400 dark:border-neutral-800'
               }`}
             >
               Low Stock ({alerts.lowStock.length})
             </button>
             <button
               onClick={() => setActiveTab('expired')}
-              className={`rounded-md px-3 py-1 text-xs font-semibold transition-all ${
+              className={`rounded-md px-3 py-1 text-xs font-semibold transition-all border ${
                 activeTab === 'expired'
-                  ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-950 dark:text-white'
-                  : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200'
+                  ? 'bg-white text-neutral-900 shadow-sm border-neutral-300 dark:bg-neutral-950 dark:text-white dark:border-neutral-800'
+                  : 'bg-neutral-200/50 text-neutral-600 border-neutral-200 hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800'
               }`}
             >
               Expired ({alerts.expired.length})
             </button>
             <button
               onClick={() => setActiveTab('nearExpiry')}
-              className={`rounded-md px-3 py-1 text-xs font-semibold transition-all ${
+              className={`rounded-md px-3 py-1 text-xs font-semibold transition-all border ${
                 activeTab === 'nearExpiry'
-                  ? 'bg-white text-neutral-900 shadow-sm dark:bg-neutral-950 dark:text-white'
-                  : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200'
+                  ? 'bg-white text-neutral-900 shadow-sm border-neutral-300 dark:bg-neutral-950 dark:text-white dark:border-neutral-800'
+                  : 'bg-neutral-200/50 text-neutral-600 border-neutral-200 hover:bg-neutral-200 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800'
               }`}
             >
               Near Expiry ({alerts.nearExpiry.length})

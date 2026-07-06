@@ -42,6 +42,7 @@ const api = {
     ipcRenderer.invoke('restore-db', filePath, password),
 
   // Auto Updater
+  getAppVersion: () => ipcRenderer.invoke('get-app-version'),
   checkForUpdates: () => ipcRenderer.send('check-for-updates'),
   quitAndInstall: () => ipcRenderer.send('quit-and-install'),
   onUpdateStatus: (callback: (status: string, info?: any) => void) => {

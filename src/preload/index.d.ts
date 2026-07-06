@@ -20,6 +20,7 @@ declare global {
       selectBackupFile: () => Promise<{ success: boolean; filePath?: string; isEncrypted?: boolean; reason?: string }>
       restoreDb: (filePath: string, password?: string) => Promise<{ success: boolean; reason?: string }>
       checkForUpdates: () => void
+      getAppVersion: () => Promise<string>
       quitAndInstall: () => void
       onUpdateStatus: (callback: (status: string, info?: any) => void) => () => void
       getPharmacyProfile: () => Promise<any>

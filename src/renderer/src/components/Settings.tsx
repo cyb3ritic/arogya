@@ -12,6 +12,69 @@ import {
   Store
 } from 'lucide-react'
 
+interface PromptModalProps {
+  title: string
+  message: string
+  placeholder: string
+  defaultValue: string
+  allowSkip: boolean
+  onConfirm: (value: string) => void
+  onCancel: () => void
+}
+
+const PromptModal: React.FC<PromptModalProps> = ({
+  title,
+  message,
+  placeholder,
+  defaultValue,
+  allowSkip,
+  onConfirm,
+  onCancel
+}) => {
+  const [inputValue, setInputValue] = useState(defaultValue)
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    onConfirm(inputValue)
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4">
+      <div className="w-full max-w-md rounded-xl border border-neutral-200 bg-[#ffffff] p-6 shadow-xl dark:border-neutral-800 dark:bg-[#1e293b] animate-in fade-in zoom-in-95 duration-150">
+        <h3 className="text-base font-bold text-neutral-900 dark:text-white">{title}</h3>
+        <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2">{message}</p>
+        
+        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+          <input
+            type="text"
+            autoFocus
+            placeholder={placeholder}
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-xs shadow-sm outline-none focus:border-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white"
+          />
+          
+          <div className="flex items-center justify-end gap-2 border-t border-neutral-100 pt-3 dark:border-neutral-800">
+            <button
+              type="button"
+              onClick={onCancel}
+              className="btn-secondary"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="btn-primary"
+            >
+              {allowSkip && inputValue.trim() === '' ? 'Skip / Continue' : 'Confirm'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
 export const Settings: React.FC = () => {
   const {
     theme,
@@ -23,6 +86,36 @@ export const Settings: React.FC = () => {
 
   // Local state for backup
   const [actionLoading, setActionLoading] = useState(false)
+  const [appVersion, setAppVersion] = useState('v1.0.0')
+  const [promptConfig, setPromptConfig] = useState<{
+    isOpen: boolean
+    title: string
+    message: string
+    placeholder: string
+    defaultValue: string
+    allowSkip: boolean
+    onConfirm: (value: string) => void
+    onCancel: () => void
+  } | null>(null)
+
+  const showPrompt = (config: {
+    title: string
+    message: string
+    placeholder: string
+    defaultValue: string
+    allowSkip: boolean
+    onConfirm: (value: string) => void
+    onCancel: () => void
+  }) => {
+    setPromptConfig({ ...config, isOpen: true })
+  }
+
+  // Load app version dynamically
+  useEffect(() => {
+    if (window.api && window.api.getAppVersion) {
+      window.api.getAppVersion().then((v) => setAppVersion(`v${v}`))
+    }
+  }, [])
 
   // Local state for profile settings
   const [profileForm, setProfileForm] = useState({
@@ -92,27 +185,33 @@ export const Settings: React.FC = () => {
     }
   }
 
-  const handleBackup = async () => {
-    const passphrase = window.prompt(
-      'Enter a passphrase to encrypt this backup (leave empty to export without encryption):'
-    )
-    if (passphrase === null) {
-      return
-    }
-
-    setActionLoading(true)
-    try {
-      const result = await window.api.backupDbDialog(passphrase)
-      if (result.success) {
-        showToast(`Backup exported successfully to ${result.path}`, 'success')
-      } else if (result.reason !== 'cancelled') {
-        showToast(`Backup failed: ${result.reason}`, 'error')
+  const handleBackup = () => {
+    showPrompt({
+      title: 'Encrypt Database Backup',
+      message: 'Enter a passphrase to encrypt the backup data. You can leave it empty to skip encryption.',
+      placeholder: 'Enter passphrase...',
+      defaultValue: '',
+      allowSkip: true,
+      onConfirm: async (passphrase) => {
+        setPromptConfig(null)
+        setActionLoading(true)
+        try {
+          const result = await window.api.backupDbDialog(passphrase)
+          if (result.success) {
+            showToast(`Backup exported successfully to ${result.path}`, 'success')
+          } else if (result.reason !== 'cancelled') {
+            showToast(`Backup failed: ${result.reason}`, 'error')
+          }
+        } catch (err: any) {
+          showToast(`Backup failed: ${err.message}`, 'error')
+        } finally {
+          setActionLoading(false)
+        }
+      },
+      onCancel: () => {
+        setPromptConfig(null)
       }
-    } catch (err: any) {
-      showToast(`Backup failed: ${err.message}`, 'error')
-    } finally {
-      setActionLoading(false)
-    }
+    })
   }
 
   const handleRestore = async () => {
@@ -131,35 +230,61 @@ export const Settings: React.FC = () => {
         if (fileResult.reason !== 'cancelled') {
           showToast(`Restore failed: ${fileResult.reason}`, 'error')
         }
+        setActionLoading(false)
         return
       }
 
       const { filePath, isEncrypted } = fileResult
-      if (!filePath) return
-
-      let passphrase = ''
-      if (isEncrypted) {
-        const input = window.prompt(
-          'This backup archive is encrypted. Please enter the password to decrypt and restore it:'
-        )
-        if (input === null) {
-          return
-        }
-        passphrase = input
+      if (!filePath) {
+        setActionLoading(false)
+        return
       }
 
-      const restoreResult = await window.api.restoreDb(filePath, passphrase)
-      if (restoreResult.success) {
-        alert(
-          'Database restored successfully. The application will now reload to rebuild the memory indices.'
-        )
-        window.location.reload()
+      if (isEncrypted) {
+        setActionLoading(false)
+        showPrompt({
+          title: 'Decrypt Database Backup',
+          message: 'This backup is encrypted. Please enter the password to decrypt and restore it:',
+          placeholder: 'Enter password...',
+          defaultValue: '',
+          allowSkip: false,
+          onConfirm: async (passphrase) => {
+            setPromptConfig(null)
+            setActionLoading(true)
+            try {
+              const restoreResult = await window.api.restoreDb(filePath, passphrase)
+              if (restoreResult.success) {
+                alert(
+                  'Database restored successfully. The application will now reload to rebuild the memory indices.'
+                )
+                window.location.reload()
+              } else {
+                showToast(`Restore failed: ${restoreResult.reason}. Check if the password is correct.`, 'error')
+              }
+            } catch (err: any) {
+              showToast(`Restore failed: ${err.message}. Make sure your encryption password is matching.`, 'error')
+            } finally {
+              setActionLoading(false)
+            }
+          },
+          onCancel: () => {
+            setPromptConfig(null)
+          }
+        })
       } else {
-        showToast(`Restore failed: ${restoreResult.reason}. Check if the password is correct.`, 'error')
+        const restoreResult = await window.api.restoreDb(filePath, '')
+        if (restoreResult.success) {
+          alert(
+            'Database restored successfully. The application will now reload to rebuild the memory indices.'
+          )
+          window.location.reload()
+        } else {
+          showToast(`Restore failed: ${restoreResult.reason}`, 'error')
+        }
+        setActionLoading(false)
       }
     } catch (err: any) {
-      showToast(`Restore failed: ${err.message}. Make sure your encryption password is matching.`, 'error')
-    } finally {
+      showToast(`Restore failed: ${err.message}`, 'error')
       setActionLoading(false)
     }
   }
@@ -320,7 +445,7 @@ export const Settings: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <p className="text-xs font-bold text-neutral-900 dark:text-white">
-                Current Version: <span className="font-mono text-neutral-500 dark:text-neutral-400">v1.0.0</span>
+                Current Version: <span className="font-mono text-neutral-500 dark:text-neutral-400">{appVersion}</span>
               </p>
               <p className="text-[10px] text-neutral-400 mt-1">
                 Verify updates with the public GitHub repository releases. Updates download in the background.
@@ -438,6 +563,18 @@ export const Settings: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {promptConfig && promptConfig.isOpen && (
+        <PromptModal
+          title={promptConfig.title}
+          message={promptConfig.message}
+          placeholder={promptConfig.placeholder}
+          defaultValue={promptConfig.defaultValue}
+          allowSkip={promptConfig.allowSkip}
+          onConfirm={promptConfig.onConfirm}
+          onCancel={promptConfig.onCancel}
+        />
+      )}
     </div>
   )
 }

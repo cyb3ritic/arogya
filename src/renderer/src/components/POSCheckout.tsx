@@ -366,7 +366,7 @@ export const POSCheckout: React.FC = () => {
             </h3>
             <button
               onClick={() => clearCart()}
-              className="text-[10px] font-bold text-red-500 hover:underline disabled:opacity-50"
+              className="px-2 py-0.5 text-[10px] font-bold text-red-600 bg-red-50 border border-red-200 rounded hover:bg-red-100 dark:bg-red-950/20 dark:border-red-900/50 dark:text-red-400 disabled:opacity-50"
               disabled={cart.length === 0}
             >
               Clear Cart
@@ -448,7 +448,7 @@ export const POSCheckout: React.FC = () => {
                       <td className="px-4 py-3 text-right">
                         <button
                           onClick={() => removeFromCart(item.medicine_id)}
-                          className="rounded p-1 text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-red-500"
+                          className="rounded p-1 border border-neutral-300 bg-white text-neutral-500 hover:bg-red-50 hover:text-red-600 hover:border-red-200 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-red-950/20 dark:hover:text-red-400 dark:hover:border-red-900"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

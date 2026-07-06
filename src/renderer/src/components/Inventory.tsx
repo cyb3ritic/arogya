@@ -470,22 +470,25 @@ export const Inventory: React.FC = () => {
                         <td className="px-4 py-3 text-right">
                           <div className="flex items-center justify-end gap-1.5">
                             <button
-                              onClick={() => openAddBatchModal(med)}
-                              className="rounded-md border border-neutral-200 bg-white px-2 py-1 text-[10px] font-bold text-neutral-700 shadow-sm transition-all hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                              onClick={() => openEditMedModal(med)}
+                              className="inline-flex items-center gap-1 rounded border border-neutral-300 bg-neutral-100 px-2 py-1 text-[10px] font-bold text-neutral-700 hover:bg-neutral-200 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-750"
                             >
-                              Add Batch
+                              <Edit className="h-3 w-3" />
+                              Modify
                             </button>
                             <button
-                              onClick={() => openEditMedModal(med)}
-                              className="rounded p-1 text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                              onClick={() => openAddBatchModal(med)}
+                              className="inline-flex items-center gap-1 rounded border border-neutral-300 bg-neutral-100 px-2 py-1 text-[10px] font-bold text-neutral-700 hover:bg-neutral-200 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-750"
                             >
-                              <Edit className="h-3.5 w-3.5" />
+                              <Plus className="h-3 w-3" />
+                              Add Stock
                             </button>
                             <button
                               onClick={() => handleDeleteMedicine(med.id)}
-                              className="rounded p-1 text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
+                              className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2 py-1 text-[10px] font-bold text-red-600 hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/20 dark:text-red-400 dark:hover:bg-red-950/40"
                             >
-                              <Trash2 className="h-3.5 w-3.5" />
+                              <Trash2 className="h-3 w-3" />
+                              Delete
                             </button>
                           </div>
                         </td>
@@ -540,17 +543,17 @@ export const Inventory: React.FC = () => {
                                             <td className="px-3 py-2 text-right">
                                               <div className="flex items-center justify-end gap-1">
                                                 <button
-                                                  onClick={() => openEditBatchModal(batch)}
-                                                  className="rounded p-0.5 text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-                                                >
-                                                  <Edit className="h-3 w-3" />
-                                                </button>
-                                                <button
-                                                  onClick={() => handleDeleteBatch(batch.id)}
-                                                  className="rounded p-0.5 text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20"
-                                                >
-                                                  <Trash2 className="h-3 w-3" />
-                                                </button>
+                                                   onClick={() => openEditBatchModal(batch)}
+                                                   className="rounded p-0.5 border border-neutral-300 bg-white text-neutral-500 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800"
+                                                 >
+                                                   <Edit className="h-3 w-3" />
+                                                 </button>
+                                                 <button
+                                                   onClick={() => handleDeleteBatch(batch.id)}
+                                                   className="rounded p-0.5 border border-red-200 bg-red-50 text-red-500 hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/20 dark:text-red-400 dark:hover:bg-red-950/40"
+                                                 >
+                                                   <Trash2 className="h-3 w-3" />
+                                                 </button>
                                               </div>
                                             </td>
                                           </tr>
@@ -593,14 +596,14 @@ export const Inventory: React.FC = () => {
               <button
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="rounded-md border border-neutral-200 bg-white px-3 py-1 text-xs font-semibold text-neutral-700 shadow-sm transition-all hover:bg-neutral-50 disabled:opacity-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300"
+                className="btn-secondary px-3 py-1 text-xs"
               >
                 Previous
               </button>
               <button
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
-                className="rounded-md border border-neutral-200 bg-white px-3 py-1 text-xs font-semibold text-neutral-700 shadow-sm transition-all hover:bg-neutral-50 disabled:opacity-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300"
+                className="btn-secondary px-3 py-1 text-xs"
               >
                 Next
               </button>

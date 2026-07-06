@@ -1,4 +1,4 @@
-import { ipcMain, dialog } from 'electron'
+import { ipcMain, dialog, app } from 'electron'
 import { initDb } from './db'
 import { exportBackup, importBackup } from './backup'
 import * as fs from 'fs'
@@ -610,5 +610,10 @@ export function setupIpc(): void {
       console.error('Error updating pharmacy profile:', error)
       throw new Error(error.message)
     }
+  })
+
+  // Dynamic app version getter
+  ipcMain.handle('get-app-version', () => {
+    return app.getVersion()
   })
 }

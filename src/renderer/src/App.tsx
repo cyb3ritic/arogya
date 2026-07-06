@@ -19,10 +19,14 @@ import {
 function App(): React.JSX.Element {
   const { init, toast } = usePharmacyStore()
   const [activeTab, setActiveTab] = useState<'dashboard' | 'pos' | 'inventory' | 'purchases' | 'settings'>('dashboard')
+  const [appVersion, setAppVersion] = useState('v1.0.0')
 
   // Run store initialization
   useEffect(() => {
     init()
+    if (window.api && window.api.getAppVersion) {
+      window.api.getAppVersion().then(v => setAppVersion(`v${v}`))
+    }
   }, [])
 
   // Map tabs to rendering components
@@ -126,7 +130,7 @@ function App(): React.JSX.Element {
 
         {/* Footer info */}
         <div className="p-4 border-t border-neutral-100 dark:border-neutral-850 text-[10px] text-neutral-400 font-mono flex items-center justify-between">
-          <span>v1.0.0 (Local)</span>
+          <span>{appVersion} (Local)</span>
           <span className="rounded bg-emerald-50 text-emerald-600 px-1 py-0.5 dark:bg-emerald-950/30 dark:text-emerald-400 font-bold uppercase tracking-wider">
             Online
           </span>
