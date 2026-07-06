@@ -17,6 +17,8 @@ declare global {
       getPurchaseLogs: () => Promise<any[]>
       backupDbDialog: (password?: string) => Promise<{ success: boolean; path?: string; reason?: string }>
       restoreDbDialog: (password?: string) => Promise<{ success: boolean; reason?: string }>
+      selectBackupFile: () => Promise<{ success: boolean; filePath?: string; isEncrypted?: boolean; reason?: string }>
+      restoreDb: (filePath: string, password?: string) => Promise<{ success: boolean; reason?: string }>
       checkForUpdates: () => void
       quitAndInstall: () => void
       onUpdateStatus: (callback: (status: string, info?: any) => void) => () => void

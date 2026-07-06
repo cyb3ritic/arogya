@@ -1,6 +1,7 @@
 import { ipcMain, dialog } from 'electron'
 import { initDb } from './db'
 import { exportBackup, importBackup } from './backup'
+import * as fs from 'fs'
 
 export function setupIpc(): void {
   // Dynamic database proxy to always retrieve the active, open connection
@@ -526,6 +527,46 @@ export function setupIpc(): void {
 
     const filePath = result.filePaths[0]
 
+    try {
+      importBackup(filePath, password)
+      return { success: true }
+    } catch (err: any) {
+      console.error('Restore failed:', err)
+      return { success: false, reason: err.message }
+    }
+  })
+
+  // Selects backup file and detects encryption
+  ipcMain.handle('select-backup-file', async () => {
+    const result = await dialog.showOpenDialog({
+      title: 'Import Backup Archive',
+      properties: ['openFile'],
+      filters: [{ name: 'ZIP Archives', extensions: ['zip'] }]
+    })
+
+    if (!result.filePaths || result.filePaths.length === 0) {
+      return { success: false, reason: 'cancelled' }
+    }
+
+    const filePath = result.filePaths[0]
+    try {
+      const fd = fs.openSync(filePath, 'r')
+      const buffer = Buffer.alloc(4)
+      fs.readSync(fd, buffer, 0, 4, 0)
+      fs.closeSync(fd)
+
+      // ZIP magic bytes are 0x50, 0x4B, 0x03, 0x04 (PK\x03\x04)
+      const isEncrypted = !(buffer[0] === 0x50 && buffer[1] === 0x4B && buffer[2] === 0x03 && buffer[3] === 0x04)
+
+      return { success: true, filePath, isEncrypted }
+    } catch (err: any) {
+      console.error('Error reading backup file headers:', err)
+      return { success: false, reason: err.message }
+    }
+  })
+
+  // Restores backup directly
+  ipcMain.handle('restore-db', async (_, filePath: string, password?: string) => {
     try {
       importBackup(filePath, password)
       return { success: true }

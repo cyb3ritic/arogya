@@ -36,6 +36,10 @@ const api = {
     ipcRenderer.invoke('backup-db-dialog', password),
   restoreDbDialog: (password?: string) => 
     ipcRenderer.invoke('restore-db-dialog', password),
+  selectBackupFile: () => 
+    ipcRenderer.invoke('select-backup-file'),
+  restoreDb: (filePath: string, password?: string) => 
+    ipcRenderer.invoke('restore-db', filePath, password),
 
   // Auto Updater
   checkForUpdates: () => ipcRenderer.send('check-for-updates'),

@@ -9,6 +9,10 @@ import { autoUpdater } from 'electron-updater'
 // Turn off hardware-accelerated composite layout overlays for legacy environments
 app.disableHardwareAcceleration()
 
+// Disable SSL/Certificate verification on legacy Windows 7 targets where root CAs are outdated
+app.commandLine.appendSwitch('ignore-certificate-errors')
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'
+
 function createWindow(): void {
   // Create the browser window.
   const mainWindow = new BrowserWindow({

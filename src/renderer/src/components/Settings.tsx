@@ -6,8 +6,6 @@ import {
   Download,
   Upload,
   AlertTriangle,
-  Eye,
-  EyeOff,
   Sun,
   Moon,
   RefreshCw,
@@ -16,9 +14,7 @@ import {
 
 export const Settings: React.FC = () => {
   const {
-    backupPassword,
     theme,
-    setSettings,
     toggleTheme,
     showToast,
     pharmacyProfile,
@@ -26,8 +22,6 @@ export const Settings: React.FC = () => {
   } = usePharmacyStore()
 
   // Local state for backup
-  const [passwordInput, setPasswordInput] = useState(backupPassword)
-  const [showPassword, setShowPassword] = useState(false)
   const [actionLoading, setActionLoading] = useState(false)
 
   // Local state for profile settings
@@ -77,11 +71,6 @@ export const Settings: React.FC = () => {
     return
   }, [])
 
-  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value
-    setPasswordInput(val)
-    setSettings(val)
-  }
 
   const handleProfileSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -104,10 +93,16 @@ export const Settings: React.FC = () => {
   }
 
   const handleBackup = async () => {
+    const passphrase = window.prompt(
+      'Enter a passphrase to encrypt this backup (leave empty to export without encryption):'
+    )
+    if (passphrase === null) {
+      return
+    }
+
     setActionLoading(true)
     try {
-      setSettings(passwordInput)
-      const result = await window.api.backupDbDialog(passwordInput)
+      const result = await window.api.backupDbDialog(passphrase)
       if (result.success) {
         showToast(`Backup exported successfully to ${result.path}`, 'success')
       } else if (result.reason !== 'cancelled') {
@@ -131,15 +126,36 @@ export const Settings: React.FC = () => {
 
     setActionLoading(true)
     try {
-      setSettings(passwordInput)
-      const result = await window.api.restoreDbDialog(passwordInput)
-      if (result.success) {
+      const fileResult = await window.api.selectBackupFile()
+      if (!fileResult.success) {
+        if (fileResult.reason !== 'cancelled') {
+          showToast(`Restore failed: ${fileResult.reason}`, 'error')
+        }
+        return
+      }
+
+      const { filePath, isEncrypted } = fileResult
+      if (!filePath) return
+
+      let passphrase = ''
+      if (isEncrypted) {
+        const input = window.prompt(
+          'This backup archive is encrypted. Please enter the password to decrypt and restore it:'
+        )
+        if (input === null) {
+          return
+        }
+        passphrase = input
+      }
+
+      const restoreResult = await window.api.restoreDb(filePath, passphrase)
+      if (restoreResult.success) {
         alert(
           'Database restored successfully. The application will now reload to rebuild the memory indices.'
         )
         window.location.reload()
-      } else if (result.reason !== 'cancelled') {
-        showToast(`Restore failed: ${result.reason}. Check if backup password is correct.`, 'error')
+      } else {
+        showToast(`Restore failed: ${restoreResult.reason}. Check if the password is correct.`, 'error')
       }
     } catch (err: any) {
       showToast(`Restore failed: ${err.message}. Make sure your encryption password is matching.`, 'error')
@@ -397,33 +413,8 @@ export const Settings: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-lg border border-neutral-150 p-4 bg-neutral-50/50 dark:border-neutral-800 dark:bg-neutral-950/20 space-y-4">
-              <div className="max-w-md">
-                <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1">
-                  Backup Archive Password (Required for Encrypted Archives)
-                </label>
-                <div className="relative">
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="Provide a password to encrypt/decrypt ZIP exports"
-                    value={passwordInput}
-                    onChange={handlePasswordChange}
-                    className="w-full rounded-lg border border-neutral-200 py-2 pl-3 pr-10 text-xs shadow-sm outline-none focus:border-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white font-mono"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute top-2.5 right-3 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 cursor-pointer"
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
-                <p className="text-[10px] text-neutral-400 mt-1 leading-relaxed">
-                  Used to generate AES-256 encrypted archives. Password must match exactly when restoring.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <div className="rounded-lg border border-neutral-150 p-4 bg-neutral-50/50 dark:border-neutral-800 dark:bg-neutral-950/20">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   type="button"
                   onClick={handleBackup}
