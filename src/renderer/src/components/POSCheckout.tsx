@@ -350,7 +350,7 @@ export const POSCheckout: React.FC = () => {
             <button
               onClick={addItemToCart}
               disabled={!selectedMed}
-              className="rounded-lg bg-neutral-900 px-4 text-xs font-bold text-white shadow hover:bg-neutral-800 disabled:opacity-50 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100"
+              className="btn-primary"
             >
               Add
             </button>
@@ -583,7 +583,7 @@ export const POSCheckout: React.FC = () => {
             <button
               onClick={handleCheckoutTrigger}
               disabled={cart.length === 0}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-neutral-900 py-3 text-sm font-bold text-white shadow transition-all hover:bg-neutral-800 disabled:opacity-50 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100"
+              className="btn-primary w-full py-3 text-sm gap-2"
             >
               <Printer className="h-4.5 w-4.5" />
               Complete Transaction [F9]

@@ -258,7 +258,7 @@ export const Settings: React.FC = () => {
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                className="rounded-lg bg-neutral-900 px-4 py-2 text-xs font-bold text-white shadow hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100 cursor-pointer"
+                className="btn-primary cursor-pointer"
               >
                 Save Profile Changes
               </button>
@@ -278,7 +278,7 @@ export const Settings: React.FC = () => {
           </div>
           <button
             onClick={toggleTheme}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-255 bg-white px-4 py-2 text-xs font-bold text-neutral-800 shadow-sm hover:bg-neutral-50 dark:border-neutral-850 dark:bg-neutral-950 dark:text-neutral-200 dark:hover:bg-neutral-900 cursor-pointer"
+            className="btn-secondary gap-1.5 cursor-pointer"
           >
             {theme === 'light' ? (
               <>
@@ -315,7 +315,7 @@ export const Settings: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleRestartToInstall}
-                  className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow hover:bg-emerald-500 animate-pulse cursor-pointer"
+                  className="btn-primary cursor-pointer bg-emerald-600 dark:bg-emerald-600 border-emerald-600 dark:border-emerald-600 animate-pulse"
                 >
                   Restart & Update
                 </button>
@@ -324,7 +324,7 @@ export const Settings: React.FC = () => {
                   type="button"
                   onClick={handleCheckForUpdates}
                   disabled={updateStatus === 'checking' || updateStatus === 'downloading'}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-xs font-bold text-neutral-700 shadow-sm hover:bg-neutral-50 disabled:opacity-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900 cursor-pointer"
+                  className="btn-secondary gap-1.5 cursor-pointer"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${updateStatus === 'checking' ? 'animate-spin' : ''}`} />
                   {updateStatus === 'checking' && 'Checking...'}
@@ -428,7 +428,7 @@ export const Settings: React.FC = () => {
                   type="button"
                   onClick={handleBackup}
                   disabled={actionLoading}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-neutral-200 bg-white py-2.5 text-xs font-bold text-neutral-700 hover:bg-neutral-50 disabled:opacity-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 shadow-sm cursor-pointer"
+                  className="btn-secondary flex-1 gap-1.5 cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5 text-emerald-500" />
                   Export Encrypted Backup
@@ -437,7 +437,7 @@ export const Settings: React.FC = () => {
                   type="button"
                   onClick={handleRestore}
                   disabled={actionLoading}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-neutral-200 bg-white py-2.5 text-xs font-bold text-neutral-700 hover:bg-neutral-50 disabled:opacity-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 shadow-sm cursor-pointer"
+                  className="btn-secondary flex-1 gap-1.5 cursor-pointer"
                 >
                   <Upload className="h-3.5 w-3.5 text-blue-500" />
                   Import / Restore Backup

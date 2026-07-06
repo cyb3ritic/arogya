@@ -98,11 +98,154 @@ input:focus, select:focus, textarea:focus {
   color: inherit;
 }
 
-/* Prevent active and focus colors from clashing or washing out on legacy targets */
+/* Globally enforce solid borders and high contrast on all inputs and selects */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="search"],
+select,
+textarea {
+  border: 2px solid #cbd5e1 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.dark input[type="text"],
+.dark input[type="number"],
+.dark input[type="password"],
+.dark input[type="search"],
+.dark select,
+.dark textarea {
+  border: 2px solid #475569 !important;
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+/* Enforce readable table borders and grids */
+table {
+  border-collapse: collapse !important;
+  width: 100%;
+  border: 2px solid #cbd5e1 !important;
+}
+
+.dark table {
+  border: 2px solid #475569 !important;
+}
+
+th, td {
+  border: 1px solid #cbd5e1 !important;
+}
+
+.dark th, .dark td {
+  border: 1px solid #475569 !important; /* distinct gridlines in dark mode */
+}
+
+/* Standard focus state override */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid #2563eb !important;
+  outline-offset: 1px !important;
+  box-shadow: none !important;
+}
+
+/* Active and focus state resets for all custom buttons and links */
 button:active, button:focus,
 a:active, a:focus,
 [role="button"]:active, [role="button"]:focus {
-  outline: none !important;
   box-shadow: none !important;
 }
+
+/* Floating Notification Toast Styling Overrides */
+.global-toast-container {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 2px solid #cbd5e1 !important;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1) !important;
+}
+
+.dark .global-toast-container {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  border: 2px solid #334155 !important;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.5) !important;
+}
+
+/* Primary Action Buttons (Add, Save, Edit) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: 0.5rem; /* 8px */
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+  font-size: 0.75rem; /* text-xs */
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+  /* Light Mode Default */
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border: 2px solid #1e293b !important;
+}
+.btn-primary:hover, .btn-primary:active, .btn-primary:focus {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+  outline: none !important;
+}
+
+/* Dark Mode Overrides */
+.dark .btn-primary {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  border: 2px solid #2563eb !important;
+}
+.dark .btn-primary:hover, .dark .btn-primary:active, .dark .btn-primary:focus {
+  background-color: #1d4ed8 !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+  outline: none !important;
+}
+
+/* Secondary / Cancel / Action Buttons */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: 0.5rem; /* 8px */
+  padding: 0.5rem 1rem; /* px-4 py-2 */
+  font-size: 0.75rem; /* text-xs */
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+  /* Light Mode Default */
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 2px solid #cbd5e1 !important;
+}
+.btn-secondary:hover, .btn-secondary:active, .btn-secondary:focus {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+  outline: none !important;
+}
+
+/* Dark Mode Overrides */
+.dark .btn-secondary {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+  border: 2px solid #475569 !important;
+}
+.dark .btn-secondary:hover, .dark .btn-secondary:active, .dark .btn-secondary:focus {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border-color: #475569 !important;
+  outline: none !important;
+}
+
 

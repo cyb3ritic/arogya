@@ -352,7 +352,7 @@ export const Inventory: React.FC = () => {
         </div>
         <button
           onClick={() => setIsAddMedModalOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-4 py-2 text-xs font-bold text-white shadow transition-all hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100"
+          className="btn-primary gap-1.5"
         >
           <Plus className="h-4 w-4" />
           Add Medicine
@@ -376,7 +376,7 @@ export const Inventory: React.FC = () => {
         </div>
         <button
           onClick={() => fetchMedicines()}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-neutral-200 px-3 py-2 text-xs font-semibold hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800"
+          className="btn-secondary gap-1.5"
         >
           <RefreshCw className={`h-4.5 w-4.5 ${loading ? 'animate-spin' : ''}`} />
           Reload
@@ -778,13 +778,13 @@ export const Inventory: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddMedModalOpen(false)}
-                  className="rounded-lg border border-neutral-200 px-4 py-2 text-xs font-semibold hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300"
+                  className="btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-neutral-900 px-4 py-2 text-xs font-bold text-white shadow hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100"
+                  className="btn-primary"
                 >
                   Save Medicine
                 </button>
@@ -895,13 +895,13 @@ export const Inventory: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsEditMedModalOpen(false)}
-                  className="rounded-lg border border-neutral-200 px-4 py-2 text-xs font-semibold hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300"
+                  className="btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-neutral-900 px-4 py-2 text-xs font-bold text-white shadow hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100"
+                  className="btn-primary"
                 >
                   Save Changes
                 </button>
@@ -998,13 +998,13 @@ export const Inventory: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddBatchModalOpen(false)}
-                  className="rounded-lg border border-neutral-200 px-4 py-2 text-xs font-semibold hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300"
+                  className="btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-neutral-900 px-4 py-2 text-xs font-bold text-white shadow hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100"
+                  className="btn-primary"
                 >
                   Log Batch Stock
                 </button>
@@ -1100,13 +1100,13 @@ export const Inventory: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsEditBatchModalOpen(false)}
-                  className="rounded-lg border border-neutral-200 px-4 py-2 text-xs font-semibold hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300"
+                  className="btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-neutral-900 px-4 py-2 text-xs font-bold text-white shadow hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100"
+                  className="btn-primary"
                 >
                   Apply Changes
                 </button>

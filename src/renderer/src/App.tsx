@@ -151,7 +151,7 @@ function App(): React.JSX.Element {
 
       {/* Unobtrusive Global Toast Notification Banner */}
       {toast && (
-        <div className="fixed top-4 right-4 z-50 w-80 max-w-sm rounded-xl border border-neutral-200 bg-white p-4 shadow-xl dark:border-neutral-800 dark:bg-neutral-900 animate-in fade-in slide-in-from-top-3 duration-200">
+        <div className="fixed top-4 right-4 z-50 w-80 max-w-sm rounded-xl p-4 global-toast-container animate-in fade-in slide-in-from-top-3 duration-200">
           <div className="flex items-start gap-3">
             {toast.type === 'success' ? (
               <CheckCircle className="h-5 w-5 text-emerald-500 flex-shrink-0 mt-0.5" />
