@@ -6,6 +6,9 @@ import { initDb, closeDb } from './db'
 import { setupIpc } from './ipc'
 import { autoUpdater } from 'electron-updater'
 
+// If rendering anomalies appear on legacy x32 machines, include:
+// app.disableHardwareAcceleration();
+
 function createWindow(): void {
   // Create the browser window.
   const mainWindow = new BrowserWindow({

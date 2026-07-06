@@ -144,7 +144,7 @@ function App(): React.JSX.Element {
           </div>
         </header>
 
-        <section className="flex-1 p-6 overflow-hidden min-h-0 bg-neutral-50 dark:bg-neutral-950">
+        <section className="flex-1 p-6 overflow-y-auto bg-neutral-50 dark:bg-neutral-950">
           {renderActivePage()}
         </section>
       </main>

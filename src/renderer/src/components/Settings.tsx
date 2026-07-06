@@ -168,7 +168,7 @@ export const Settings: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 overflow-y-auto h-full pr-2 max-w-3xl">
+    <div className="space-y-6 max-w-3xl">
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-white flex items-center gap-2">

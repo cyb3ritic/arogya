@@ -24,7 +24,7 @@ export const Purchases: React.FC = () => {
   const totalValueCents = filteredLogs.reduce((sum, log) => sum + log.quantity * log.cost_price, 0)
 
   return (
-    <div className="space-y-4 overflow-y-auto h-full pr-2">
+    <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>

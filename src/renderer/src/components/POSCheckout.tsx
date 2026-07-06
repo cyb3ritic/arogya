@@ -263,9 +263,9 @@ export const POSCheckout: React.FC = () => {
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full overflow-hidden pb-4">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:h-full lg:overflow-hidden pb-4">
       {/* Checkout Left (Search & Cart Grid) */}
-      <div className="lg:col-span-8 flex flex-col space-y-4 h-full min-h-0">
+      <div className="lg:col-span-8 flex flex-col space-y-4 lg:h-full min-h-0">
         
         {/* Hotkey Guide */}
         <div className="flex items-center justify-between bg-neutral-900 text-white rounded-lg px-4 py-2 text-[10px] font-mono dark:bg-neutral-800">
@@ -373,8 +373,8 @@ export const POSCheckout: React.FC = () => {
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto min-h-0">
-            <table className="w-full text-left text-xs text-neutral-700 dark:text-neutral-300">
+          <div className="flex-1 overflow-y-auto min-h-0 overflow-x-auto">
+            <table className="w-full min-w-[600px] text-left text-xs text-neutral-700 dark:text-neutral-300">
               <thead className="sticky top-0 bg-neutral-50 text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:bg-neutral-850 dark:text-neutral-400">
                 <tr>
                   <th className="px-4 py-3">Medicine Info</th>
